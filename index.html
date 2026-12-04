@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="OPPESE Re;cords の楽曲カタログ。気になるトラックを見つけて、その場で試聴できます。">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#111111">
   <title>OPPESE Re;cords</title>
-  <link rel="stylesheet" href="style.css?v=wordmark-1">
+  <link rel="stylesheet" href="style.css?v=mono-1">
   <script src="app.js?v=oprec-1" defer></script>
 </head>
 <body>
-  <main class="shell">
+  <main>
     <section class="hero" aria-labelledby="site-title">
       <h1 id="site-title"><img class="hero-wordmark" src="assets/op-rec-wordmark.svg" alt="OPPESE Re;cords. Create. Push. Deploy." width="267" height="110"></h1>
     </section>
-    <section id="tracks" class="catalog" aria-labelledby="catalog-title">
+    <section id="tracks" class="shell catalog" aria-labelledby="catalog-title">
       <div class="catalog-head">
         <div><p class="eyebrow">CATALOG</p><h2 id="catalog-title">楽曲一覧</h2></div>
         <div class="filters" role="search" aria-label="楽曲検索">
@@ -27,7 +27,7 @@
       <p id="catalog-message" class="catalog-message" hidden></p>
       <noscript>楽曲一覧とプレーヤーを使うには JavaScript を有効にしてください。</noscript>
     </section>
-    <footer>OPPESE Re;cords</footer>
+    <footer class="shell">OPPESE Re;cords</footer>
   </main>
   <aside id="lyrics-panel" class="lyrics-panel" aria-labelledby="lyrics-heading" hidden>
     <div class="lyrics-head"><h2 id="lyrics-heading">歌詞</h2><button id="close-lyrics" type="button" aria-label="歌詞を閉じる">×</button></div>
