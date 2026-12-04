@@ -106,3 +106,54 @@ textarea.share-field{resize:vertical;overflow-wrap:anywhere;line-height:1.36}
 
 .search input::placeholder{color:var(--muted);opacity:1}
 .track-bottom button,#show-lyrics,.share-actions :is(button,a){border-color:var(--edge)}
+
+/* Masthead and release shelf */
+.hero{min-height:clamp(175px,27.5vw,281.25px);padding:20px 14px 22px}
+.shell{width:min(1104px,calc(100% - 64px))}
+.catalog{margin-top:clamp(30px,3.2vw,42px)}
+.catalog-head{align-items:center;gap:24px}
+#catalog-title{font-size:clamp(1.02rem,1.8vw,1.36rem);font-weight:450;letter-spacing:.26em;line-height:1.2}
+.filters{gap:21px}
+.search,.genre{min-height:44px;padding:0 2px;border:0;border-bottom:1px solid #424242;border-radius:0;background:transparent}
+.search:focus-within,.genre:focus-within{border-color:#b9b9b9}
+.search input,.genre select{min-height:42px}
+.search input{width:clamp(110px,14vw,190px)}
+.search span{font-size:1.18rem}
+.genre select{padding-right:8px}
+.catalog-rule{margin:14px 0 19px;border-color:#282828;font-size:.75rem;letter-spacing:.08em}
+.catalog-rule p{margin-top:9px}
+.catalog-message{margin:28px 0 0;color:var(--muted);font-size:.9rem}
+.track-list{gap:clamp(16px,3vw,32px)}
+.track-card{display:flex;flex-direction:column;border:0;border-radius:0;background:transparent;overflow:visible;border-bottom:1px solid #303030}
+.track-card.selected{border-color:#b9b9b9}
+.cover{aspect-ratio:1;background:#181818}
+.cover img{object-fit:contain}
+.track-info{display:flex;flex:1;flex-direction:column;padding:13px 0 12px}
+.track-info h3{font-size:1.03rem;font-weight:550;margin-top:5px}
+.track-meta{font-size:.74rem;letter-spacing:.02em}
+.track-meta span{color:var(--muted)}
+.track-bottom{margin-top:auto;padding-top:5px}
+.track-bottom button,.player #show-lyrics{border-color:transparent;border-radius:2px}
+.track-bottom button:hover,.player #show-lyrics:not(:disabled):hover{border-color:#424242}
+footer{margin-block:clamp(44px,7vw,88px) 24px;border-color:#282828;text-align:left;font-size:.72rem;letter-spacing:.1em}
+:root{--player-height:94px}
+.player{background:#151515;border-color:#2c2c2c;padding-block:8px max(8px,env(safe-area-inset-bottom))}
+.player-inner{min-height:76px}
+.now-art{width:42px;height:42px;border-radius:2px}
+.now-info strong{font-size:.9rem;font-weight:550}
+.transport-buttons,.player-tools{gap:6px}
+.timeline{margin-top:0}
+.player .icon,.track-play .icon{width:19px;height:19px}
+.player :is(.transport-buttons button,.volume button){width:44px;height:44px}
+.transport-buttons button:not(#toggle):not(:disabled):hover,.volume button:hover{background:#252525}
+@media(max-width:680px){
+  :root{--player-height:132px}
+  .shell{width:calc(100% - 36px)}
+  .catalog-head{align-items:stretch;gap:14px}
+  .filters{gap:14px}
+  .search input{width:100%}
+  .search input,.genre select{font-size:1rem}
+  .player-inner{min-height:0}
+  .track-info{padding-inline:0}
+}
+@media(max-width:370px){.filters{gap:5px 12px}}
