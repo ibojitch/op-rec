@@ -157,3 +157,33 @@ footer{margin-block:clamp(44px,7vw,88px) 24px;border-color:#282828;text-align:le
   .track-info{padding-inline:0}
 }
 @media(max-width:370px){.filters{gap:5px 12px}}
+
+/* Keep the warm accent confined to the playback strip. */
+.player {
+  --player-sand: #d8cbb6;
+  --player-ink: #24211d;
+  --player-muted: #51483d;
+  --player-border: #aa9980;
+  --player-hover: #c9bba4;
+  color-scheme: light;
+  color: var(--player-ink);
+  background: var(--player-sand);
+  border-top-color: var(--player-border);
+}
+.player .now-art { background: var(--player-hover); color: var(--player-ink); }
+.player :is(.now-info span,.timeline) { color: var(--player-muted); }
+.player #toggle { background: var(--player-ink); color: var(--player-sand); }
+.player input[type=range] { accent-color: var(--player-ink); }
+.player #show-lyrics[aria-expanded="true"] {
+  background: var(--player-hover);
+  border-color: var(--player-border);
+}
+.player :is(button,input):focus-visible { outline-color: var(--player-ink); }
+.player #toggle:focus-visible { outline-color: var(--player-ink); }
+@media (hover:hover) {
+  .player #toggle:not(:disabled):hover { background: #383128; }
+  .player :is(.transport-buttons button:not(#toggle),.volume button,#show-lyrics):not(:disabled):hover {
+    background: var(--player-hover);
+    border-color: transparent;
+  }
+}
