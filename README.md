@@ -1,0 +1,18 @@
+# OPPESE Re;cords
+
+Create. Push. Deploy.
+
+独立レーベルの静的Web音楽プレイヤー。Bojigen Re;cords の再生・検索・ジャンル絞り込み・歌詞・音量操作を継承しています。旧サイトの曲は移行していません。
+
+- 公開: https://ibojitch.github.io/op-rec/
+- GitHub Pages: main ブランチのルートを配信。ビルド不要。
+- ローカル: このフォルダーで `python -m http.server 8080` を起動し、http://localhost:8080/ を開きます。`file://` では JSON を読み込めません。
+
+## 楽曲を追加
+
+1. 公開するMP3と同じベース名のジャケット（PNG/JPG/WebP）を `assets/` に置きます。例: `assets/新しい 曲.mp3` と `assets/新しい 曲.png`。
+2. `node sync-tracks.mjs` を実行します（Windowsでは `sync-tracks.cmd` でも可）。既存曲の手入力メタデータは保たれます。新規曲には読み取れたMP3タグが使われます。
+3. 必要に応じて `tracks.json` の曲名・アーティスト・ジャンル・説明・歌詞・曲順を編集します。
+4. ローカルで確認し、MP3・ジャケットと `tracks.json` を一緒に main に反映します。
+
+「共有」は公開済みMP3自体のURLを表示します。コピー、直リンクを開く操作、対応ブラウザの端末共有が使えます。ローカルで表示される共有URLも公開先を向きます。新規音源のURLは、音源をデプロイしてから有効になります。
