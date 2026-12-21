@@ -187,3 +187,11 @@ footer{margin-block:clamp(44px,7vw,88px) 24px;border-color:#282828;text-align:le
     border-color: transparent;
   }
 }
+
+/* Keep the selected track control below the full square jacket. */
+.cover-stage{position:relative;z-index:1}
+.track-play{--dock-shift:22px;transition:transform .2s ease}
+.track-card.selected .track-play{transform:translateY(calc(100% + var(--dock-shift)))}
+.track-info > :not(.track-bottom){padding-inline-end:62px}
+@media(max-width:680px){.track-play{--dock-shift:18px}.track-info > :not(.track-bottom){padding-inline-end:58px}}
+@media(prefers-reduced-motion:reduce){.track-play{transition:none}}
