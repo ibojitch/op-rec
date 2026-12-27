@@ -72,12 +72,21 @@ function showNotice(message) {
   noticeTimer = setTimeout(() => { get("notice").textContent = ""; }, 4500);
 }
 
+function trackUrl(track) {
+  const url = new URL(publicRecords);
+  url.searchParams.set("track", track.id);
+  url.hash = "tracks";
+  return url;
+}
+
 let sharingTrack = null;
 function share(track) {
   sharingTrack = track;
   const field = get("share-mp3-url");
   field.value = track.publishedMp3;
   get("open-mp3-url").href = track.publishedMp3;
+  get("share-url").value = trackUrl(track).href;
+  get("share-page-details").open = false;
   get("copy-status").textContent = "";
   const supported = typeof navigator.share === "function";
   get("native-share").hidden = !supported;
@@ -536,6 +545,7 @@ async function copyShareUrl(field, name) {
   }
 }
 get("copy-mp3-url").addEventListener("click", () => void copyShareUrl(get("share-mp3-url"), "MP3 URL"));
+get("copy-url").addEventListener("click", () => void copyShareUrl(get("share-url"), "曲ページ URL"));
 get("native-share").addEventListener("click", async () => {
   if (!sharingTrack) return;
   try {

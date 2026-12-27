@@ -6,8 +6,8 @@
   <meta name="description" content="OPPESE Re;cords の楽曲カタログ。気になるトラックを見つけて、その場で試聴できます。">
   <meta name="theme-color" content="#111111">
   <title>OPPESE Re;cords</title>
-  <link rel="stylesheet" href="style.css?v=sand-square-dock-1">
-  <script src="app.js?v=cloudflare-share-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=share-dialog-2">
+  <script src="app.js?v=share-dialog-2" defer></script>
 </head>
 <body>
   <main>
@@ -65,6 +65,12 @@
         <button id="native-share" type="button" hidden>端末で共有</button>
         <a id="open-mp3-url" target="_blank" rel="noopener">MP3を開く ↗</a>
       </div>
+      <details id="share-page-details" class="share-page-details">
+        <summary>曲ページのURL</summary>
+        <label for="share-url" class="share-page-label">曲ページの URL</label>
+        <input id="share-url" class="share-field" type="url" readonly>
+        <div class="share-actions"><button id="copy-url" type="button">曲ページ URL をコピー</button></div>
+      </details>
       <p id="copy-status" role="status"></p>
     </form>
   </dialog>
