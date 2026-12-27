@@ -6,7 +6,7 @@ const list = get("track-list");
 const seek = get("seek");
 const panel = get("lyrics-panel");
 const shareDialog = get("share-dialog");
-const publicRecords = new URL("https://ibojitch.github.io/op-rec/");
+const publicRecords = new URL("https://op-rec.pages.dev/");
 const icons = {
   play: "M7 4v16l13-8z",
   pause: "M6 4h4v16H6zm8 0h4v16h-4z",
