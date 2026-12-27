@@ -5,6 +5,7 @@ Create. Push. Deploy.
 独立レーベルの静的Web音楽プレイヤー。Bojigen Re;cords の再生・検索・ジャンル絞り込み・歌詞・音量操作を継承しています。旧サイトの曲は移行していません。
 
 - 公開: https://ibojitch.github.io/op-rec/
+- 並行公開: https://op-rec.pages.dev/ (Cloudflare Pages)
 - GitHub Pages: main ブランチのルートを配信。ビルド不要。
 - ローカル: このフォルダーで `python -m http.server 8080` を起動し、http://localhost:8080/ を開きます。`file://` では JSON を読み込めません。
 
@@ -16,3 +17,7 @@ Create. Push. Deploy.
 4. ローカルで確認し、MP3・ジャケットと `tracks.json` を一緒に main に反映します。
 
 「共有」は公開済みMP3自体のURLを表示します。コピー、直リンクを開く操作、対応ブラウザの端末共有が使えます。ローカルで表示される共有URLも公開先を向きます。新規音源のURLは、音源をデプロイしてから有効になります。
+
+## 再生方式
+
+再生開始時に選択した1曲だけを取得し、Blob URLとして再生します。HTTP Range非対応の配信先でもシーク可能です。曲切替時は取得中の通信を中止し、旧曲のBlob URLを解放します。初回再生は回線速度に応じて待ち時間が発生します。
